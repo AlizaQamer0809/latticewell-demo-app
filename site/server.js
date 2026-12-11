@@ -13,7 +13,7 @@ if (!fs.existsSync('certs/key.pem') || !fs.existsSync('certs/cert.pem')) {
 const tlsOptions = {
   key: fs.readFileSync('certs/key.pem'),
   cert: fs.readFileSync('certs/cert.pem'),
-  ecdhCurve: 'prime256v1',
+  ecdhCurve: 'X25519MLKEM768:X25519:prime256v1',
   minVersion: 'TLSv1.2',
 };
 

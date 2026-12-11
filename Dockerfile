@@ -1,4 +1,4 @@
-FROM node:20-bullseye
+FROM node:24-slim
 WORKDIR /app
 COPY . .
 RUN npm run cert
