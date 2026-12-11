@@ -1,0 +1,6 @@
+# SSH server settings for the Acme Clinic deploy host
+Port 22
+PermitRootLogin no
+PasswordAuthentication no
+KexAlgorithms ecdh-sha2-nistp256,diffie-hellman-group14-sha256
+Ciphers aes256-gcm@openssh.com,aes128-gcm@openssh.com

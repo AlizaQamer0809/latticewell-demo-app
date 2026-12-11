@@ -1,0 +1,11 @@
+{
+  "name": "latticewell-demo-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Intentionally insecure demo app (Acme Clinic API) for testing Latticewell. Do not use in production.",
+  "type": "module",
+  "scripts": {
+    "cert": "sh scripts/make-cert.sh",
+    "start": "node --watch site/server.js"
+  }
+}
