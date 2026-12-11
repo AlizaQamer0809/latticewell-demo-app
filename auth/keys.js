@@ -2,4 +2,4 @@
 // A new key pair is created at every start, so no private key is ever stored in this repo.
 import { generateKeyPairSync } from 'node:crypto';
 
-export const { publicKey, privateKey } = generateKeyPairSync('ml-dsa-65');
+export const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
