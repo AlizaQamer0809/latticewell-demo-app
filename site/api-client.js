@@ -3,8 +3,8 @@ import https from 'node:https';
 
 export const labAgent = new https.Agent({
   keepAlive: true,
-  ecdhCurve: 'prime256v1',
-  minVersion: 'TLSv1',
+  ecdhCurve: 'X25519MLKEM768:X25519:prime256v1',
+  minVersion: 'TLSv1.2',
 });
 
 export function fetchLabResult(id) {
