@@ -1,0 +1,6 @@
+{
+  "appName": "Clinic Portal",
+  "port": 8443,
+  "encryptionSecret": "demo-only-not-a-real-secret-123",
+  "sessionMinutes": 30
+}
