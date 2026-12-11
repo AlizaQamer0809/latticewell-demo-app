@@ -1,0 +1,24 @@
+name: Latticewell
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  quantum-check:
+    name: Latticewell quantum check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Block new quantum-vulnerable crypto
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.sha }}
+        # A BASE of all zeros (first push of a branch) makes the CLI scan the whole repo.
+        run: node .latticewell/lib/cli.js scan . --diff "$BASE..$HEAD" --fail-on-config --format github
